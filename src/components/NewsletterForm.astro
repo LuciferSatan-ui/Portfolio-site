@@ -6,12 +6,12 @@ const { lang = 'en' } = Astro.props;
     <p class="section-label">{lang === 'en' ? 'Newsletter' : 'Розсилка'}</p>
     <h2>{lang === 'en' ? 'Weekly SEO notes' : 'Щотижневі нотатки про SEO'}</h2>
     <p>{lang === 'en' ? 'Subscribe for a short weekly email about SEO practice.' : 'Підпишіться на короткий щотижневий лист про SEO-практику.'}</p>
-    <form class="newsletter-form" id="newsletter-form" novalidate data-lang={lang}>
+    <form class="newsletter-form" id="newsletter-form" data-lang={lang}>
       <label for="nl-email" class="sr-only">{lang === 'en' ? 'Email address' : 'Електронна пошта'}</label>
-      <input id="nl-email" name="email" type="email" required placeholder={lang === 'en' ? 'you@example.com' : 'you@example.com'} aria-label={lang === 'en' ? 'Email address' : 'Електронна пошта'} />
+      <input id="nl-email" name="email" type="email" required placeholder="you@example.com" aria-label={lang === 'en' ? 'Email address' : 'Електронна пошта'} />
       <button class="btn" type="submit">{lang === 'en' ? 'Subscribe' : 'Підписатися'}</button>
     </form>
-    <p class="newsletter-note" id="nl-note" role="status" aria-live="polite"></p>
+    <p class="newsletter-note" id="nl-note" role="status" aria-live="polite" style="color: var(--acid);"></p>
   </div>
 </section>
 <style>
@@ -20,7 +20,7 @@ const { lang = 'en' } = Astro.props;
 <script>
   const form = document.getElementById('newsletter-form');
   const note = document.getElementById('nl-note');
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const uk = form.dataset.lang === 'uk';
     const input = form.querySelector('input[type="email"]');
@@ -28,6 +28,16 @@ const { lang = 'en' } = Astro.props;
       note.textContent = uk ? 'Введіть коректну електронну адресу.' : 'Please enter a valid email address.';
       return;
     }
-    note.textContent = uk ? 'Підписка на розсилку буде підключена незабаром.' : 'Newsletter signup will be connected soon.';
+    try {
+      await fetch('https://buttondown.com/api/emails/embed-subscribe/phoros', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'email=' + encodeURIComponent(input.value)
+      });
+      note.textContent = uk ? 'Дякуємо! Перевірте пошту для підтвердження.' : 'Thanks! Check your inbox to confirm.';
+    } catch {
+      note.textContent = uk ? 'Помилка. Спробуйте ще раз.' : 'Error. Try again.';
+    }
   });
 </script>
