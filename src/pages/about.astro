@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="About — Puhaiev Illya" description="Profile, skills, tools, and contact details." lang="en">
+  <section class="hero container reveal">
+    <p class="section-label">About</p>
+    <h1>About me</h1>
+    <div style="display:flex; gap:2rem; flex-wrap:wrap; align-items:flex-start; margin-top:1.5rem;">
+      <img src="/portrait.jpg" alt="Portrait of Puhaiev Illya" class="portrait" style="filter:grayscale(1);" />
+      <div style="flex:1; min-width:240px;">
+        <p>I am a Junior SEO Specialist with hands-on experience building and optimizing a Wix e-commerce website. My work included planning the site structure and navigation, organizing pages and store categories, creating internal links, preparing product descriptions around target keywords, and checking site functionality. I am looking for a remote Junior SEO Specialist role where I can apply these skills to real-world projects.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="card reveal">
+        <p class="section-label">Location & work</p>
+        <p>Zakarpattia Oblast, Ukraine. Remote; open to working worldwide.</p>
+      </div>
+      <div class="card reveal">
+        <p class="section-label">Languages</p>
+        <ul class="contact-list">
+          <li>Ukrainian — advanced</li>
+          <li>English — fluent reading; basic speaking</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <p class="section-label">CMS & builders</p>
+        <div class="chips">{['Wix','WordPress','Webflow','Framer'].map(t => <span class="chip">{t}</span>)}</div>
+      </div>
+      <div class="card reveal">
+        <p class="section-label">SEO skills</p>
+        <div class="chips">{['Keyword research','Semantic grouping','Competitor analysis','On-page SEO','Internal linking','Technical SEO','Indexation','robots.txt','sitemap.xml'].map(t => <span class="chip">{t}</span>)}</div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <p class="section-label">Tools (basic experience)</p>
+      <div class="chips reveal">{['Google Search Console','Google Analytics 4','Google Keyword Planner','Screaming Frog SEO Spider','Ahrefs','Serpstat'].map(t => <span class="chip">{t}</span>)}</div>
+      <p style="margin-top:1.5rem;"><a class="btn" href="mailto:cigan.mactavish@gmail.com">Contact me</a></p>
+    </div>
+  </section>
+</BaseLayout>

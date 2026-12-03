@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+const { title, description, lang = 'en' } = Astro.props;
+const altLang = lang === 'en' ? 'uk' : 'en';
+const altPath = lang === 'en' ? '/uk' + Astro.url.pathname : Astro.url.pathname.replace(/^\/uk/, '') || '/';
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href={lang === 'en' ? '/' : '/uk/'}>Puhaiev Illya</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href={lang === 'en' ? '/' : '/uk/'}>{lang === 'en' ? 'Home' : 'Головна'}</a>
+        <a href={lang === 'en' ? '/about' : '/uk/about'}>{lang === 'en' ? 'About' : 'Про мене'}</a>
+        <a href={lang === 'en' ? '/projects' : '/uk/projects'}>{lang === 'en' ? 'Projects' : 'Проєкти'}</a>
+        <div class="lang-switch" aria-label="Language">
+          <a href={lang === 'en' ? Astro.url.pathname : Astro.url.pathname.replace(/^\/uk/, '') || '/'} class={lang === 'en' ? 'active' : ''}>EN</a>
+          <a href={lang === 'uk' ? Astro.url.pathname : '/uk' + Astro.url.pathname} class={lang === 'uk' ? 'active' : ''}>UK</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="hazard"></div>
+  <main>
+    <slot />
+  </main>
+  <footer>
+    <div class="container">
+      <p>© Puhaiev Illya — Junior SEO Specialist</p>
+    </div>
+  </footer>
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

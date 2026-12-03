@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+---
+<BaseLayout title="Puhaiev Illya — Junior SEO Specialist" description="Junior SEO Specialist. Remote, open to working worldwide." lang="en">
+  <section class="hero container">
+    <div style="display:flex; gap:2rem; flex-wrap:wrap; align-items:center;">
+      <img src="/portrait.jpg" alt="Portrait of Puhaiev Illya" class="portrait portrait-hover" />
+      <div style="flex:1; min-width:240px;">
+        <p class="section-label">Portfolio</p>
+        <h1>Puhaiev Illya</h1>
+        <p class="role">Junior SEO Specialist</p>
+        <p>I am a Junior SEO Specialist with hands-on experience building and optimizing a Wix e-commerce website. My work included planning the site structure and navigation, organizing pages and store categories, creating internal links, preparing product descriptions around target keywords, and checking site functionality. I am looking for a remote Junior SEO Specialist role where I can apply these skills to real-world projects.</p>
+        <div style="margin-top:1.5rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a class="btn" href="/projects">View Projects</a>
+          <a class="btn btn-outline" href="mailto:cigan.mactavish@gmail.com">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-2">
+      <div>
+        <p class="section-label">Featured project</p>
+        <div class="card">
+          <h3>Steel Heart</h3>
+          <p class="mono" style="color:var(--muted); font-size:0.85rem;">Wix e-commerce website · steelheard.shop</p>
+          <p>Created the website on Wix and organized its pages and store categories into a clear structure. Worked on navigation and internal links between relevant pages and categories. Performed on-page SEO work and wrote product descriptions with target keywords in mind. Checked buttons, links, and navigation, and reviewed the user path from categories to product pages.</p>
+          <a href="/projects">Read more →</a>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">Contact</p>
+        <ul class="contact-list">
+          <li>Email: <a href="mailto:cigan.mactavish@gmail.com">cigan.mactavish@gmail.com</a></li>
+          <li>Phone: <a href="tel:+380952199536">+380 95 219 9536</a></li>
+          <li>Telegram: <a href="https://t.me/LuSiffu">@LuSiffu</a></li>
+          <li>LinkedIn: <a href="https://www.linkedin.com/in/illya-puhaiev/">illya-puhaiev</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <NewsletterForm lang="en" />
+</BaseLayout>
