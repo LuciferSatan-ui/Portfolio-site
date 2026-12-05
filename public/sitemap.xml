@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc></url>
-  <url><loc>https://example.com/about</loc></url>
-  <url><loc>https://example.com/projects</loc></url>
-  <url><loc>https://example.com/uk/</loc></url>
-  <url><loc>https://example.com/uk/about</loc></url>
-  <url><loc>https://example.com/uk/projects</loc></url>
+  <url><loc>https://site.cigan-mactavish.workers.dev/</loc></url>
+  <url><loc>https://site.cigan-mactavish.workers.dev/about</loc></url>
+  <url><loc>https://site.cigan-mactavish.workers.dev/projects</loc></url>
+  <url><loc>https://site.cigan-mactavish.workers.dev/contact</loc></url>
+  <url><loc>https://site.cigan-mactavish.workers.dev/uk/</loc></url>
+  <url><loc>https://site.cigan-mactavish.workers.dev/uk/about</loc></url>
+  <url><loc>https://site.cigan-mactavish.workers.dev/uk/projects</loc></url>
+  <url><loc>https://site.cigan-mactavish.workers.dev/uk/contact</loc></url>
 </urlset>

@@ -33,8 +33,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-bottom: 1px solid var(--border);
   background: var(--panel);
   position: sticky; top: 0; z-index: 10;
+  padding: 0.75rem 0;
 }
-.nav { display: flex; align-items: center; justify-content: center; padding: 0.5rem 0; gap: 1.5rem; flex-wrap: wrap; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; gap: 1rem; flex-wrap: wrap; }
 .brand { font-family: 'Oswald', sans-serif; font-size: 1.25rem; color: var(--text); }
 .nav-links { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
 .nav-links a { color: var(--text-2); font-size: 0.95rem; }
@@ -153,6 +154,17 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--mute
 .contact-list li { padding: 0.4rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
 .contact-list a { color: var(--text); }
 canvas, button { touch-action: manipulation; }
+.game-panel { width:100%; max-width:480px; }
+.game-panel canvas { display:block; width:100%; }
+.game-name-row { display:flex; gap:.5rem; align-items:center; margin-top:.75rem; }
+.game-name-row label { font-family:'JetBrains Mono', monospace; font-size:.8rem; color:var(--text-2); }
+.game-name-row input {
+  min-width:0; flex:1; padding:.55rem .65rem;
+  background:var(--panel); border:1px solid var(--border); color:var(--text);
+  font-family:'JetBrains Mono', monospace;
+}
+.game-leaderboard { margin:.75rem 0 0; padding-left:1.25rem; font-family:'JetBrains Mono', monospace; font-size:.82rem; text-align:left; }
+.game-leaderboard li { padding:.15rem 0; }
 @media (max-width: 600px) {
   .touch-controls { display: flex !important; touch-action: none; user-select: none; -webkit-user-select: none; }
   .touch-controls button { touch-action: none; }

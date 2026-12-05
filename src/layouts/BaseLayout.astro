@@ -1,8 +1,36 @@
 ---
 import '../styles/global.css';
 const { title, description, lang = 'en' } = Astro.props;
-const altLang = lang === 'en' ? 'uk' : 'en';
-const altPath = lang === 'en' ? '/uk' + Astro.url.pathname : Astro.url.pathname.replace(/^\/uk/, '') || '/';
+const siteUrl = 'https://site.cigan-mactavish.workers.dev';
+const pathname = Astro.url.pathname === '/' || Astro.url.pathname === '/uk/'
+  ? Astro.url.pathname
+  : Astro.url.pathname.replace(/\/$/, '');
+const canonicalUrl = siteUrl + (pathname === '/' ? '/' : pathname);
+const alternatePath = lang === 'en'
+  ? (pathname === '/' ? '/uk/' : '/uk' + pathname)
+  : (pathname === '/uk/' ? '/' : pathname.replace(/^\/uk/, '') || '/');
+const alternateUrl = siteUrl + alternatePath;
+const ogImage = siteUrl + '/portrait.jpg';
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Puhaiev Illya',
+  alternateName: 'Ілля Пугаєв',
+  url: siteUrl,
+  image: ogImage,
+  email: 'mailto:cigan.mactavish@gmail.com',
+  telephone: '+380952199536',
+  jobTitle: 'Junior SEO Specialist',
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Zakarpattia Oblast',
+    addressCountry: 'UA'
+  },
+  sameAs: [
+    'https://t.me/LuSiffu',
+    'https://www.linkedin.com/in/illya-puhaiev/'
+  ]
+};
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -11,6 +39,22 @@ const altPath = lang === 'en' ? '/uk' + Astro.url.pathname : Astro.url.pathname.
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="en" href={lang === 'en' ? canonicalUrl : alternateUrl} />
+  <link rel="alternate" hreflang="uk" href={lang === 'uk' ? canonicalUrl : alternateUrl} />
+  <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonicalUrl : alternateUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'uk_UA'} />
+  <meta property="og:site_name" content="Puhaiev Illya" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
