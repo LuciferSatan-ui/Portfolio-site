@@ -1,26 +1,100 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Проєкти — Puhaiev Illya" description="Практичний SEO-проєкт: Steel Heart." lang="uk">
+<BaseLayout title="Проєкти — Puhaiev Illya" description="Вибрані проєкти Іллі Пугаєва: SEO для Steel Heart, приватний PWA для двох і фентезі-магазин на Next.js та Cloudflare." lang="uk">
   <section class="hero container reveal">
     <p class="section-label">Проєкти</p>
     <h1>Проєкти</h1>
-    <p>Практична робота, виконана на сьогодні. Проєкти можна додавати тут пізніше.</p>
+    <p>Клієнтський магазин, приватний застосунок для двох і фентезі-крамниця, яка трохи вийшла з-під контролю. Це не все суто SEO, але кожен проєкт навчив мене чомусь про те, як сайт будується і як люди насправді рухаються ним.</p>
   </section>
+
+  <section class="section">
+    <div class="container grid">
+      <article class="card reveal">
+        <p class="section-label" style="margin-bottom:0.5rem;">01 · Клієнтська робота</p>
+        <h2 style="margin:0.25rem 0 0.5rem;">Steel Heart</h2>
+        <p class="mono" style="color:var(--muted); font-size:0.85rem; margin-top:0;">Wix e-commerce · steelheard.shop · SEO і структура сайту</p>
+        <p>Steel Heart — це проєкт, на якому SEO перестало бути для мене просто чеклістом. Я зібрав магазин на Wix, розклав каталог на категорії, зрозумілі покупцю, і написав описи товарів навколо запитів, які люди реально шукають. Потім пройшов сайт як покупець — категорія, товар, кошик — і виправив місця, де шлях заплутував.</p>
+        <p class="section-label">Що я зробив</p>
+        <ul>
+          <li>Спланував структуру сторінок і категорій, з'єднав споріднені сторінки внутрішніми посиланнями.</li>
+          <li>Прописав title, description, заголовки й описи товарів із цільовими ключовими словами.</li>
+          <li>Перевірив навігацію, кнопки й посилання на шляху «категорія → товар».</li>
+          <li>Подивився на магазин очима покупця, а не з редактора Wix.</li>
+        </ul>
+        <p class="section-label">Стек</p>
+        <div class="chips">
+          <span class="chip">Wix</span>
+          <span class="chip">On-page SEO</span>
+          <span class="chip">Внутрішні посилання</span>
+          <span class="chip">Keyword research</span>
+          <span class="chip">Описи товарів</span>
+        </div>
+        <p style="margin-top:1.25rem;"><a class="btn btn-outline" href="https://steelheard.shop" target="_blank" rel="noopener">Відкрити сайт</a></p>
+      </article>
+
+      <article class="card reveal">
+        <p class="section-label" style="margin-bottom:0.5rem;">02 · Особистий проєкт</p>
+        <h2 style="margin:0.25rem 0 0.5rem;">Наш маленький куточок</h2>
+        <p class="mono" style="color:var(--muted); font-size:0.85rem; margin-top:0;">Приватний PWA для двох · Cloudflare Pages + D1 · 2026</p>
+        <p>Я зробив це для себе й своєї дівчини. Вона натискає одну з кнопок — «кушать», «кофе», «чай» або «обіймашки» — і мені на iPhone приходить push. Ще тут є спільний список покупок і меню, які синхронізуються між телефонами. Найскладніше було не з кнопками, а з тим, щоб два пристрої, база даних і сповіщення iOS нормально домовилися між собою.</p>
+        <p class="section-label">Що я зробив</p>
+        <ul>
+          <li>Зробив React + TypeScript PWA: три теми, нижня навігація, safe-area для iPhone.</li>
+          <li>Написав Cloudflare Functions і міграції D1 для запитів, історії, покупок і меню.</li>
+          <li>Додав доступ за кодом пари для двох людей і web push із VAPID-ключами.</li>
+          <li>Налаштував деплой на Cloudflare Pages і GitHub Actions.</li>
+        </ul>
+        <p class="section-label">Стек</p>
+        <div class="chips">
+          <span class="chip">React</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Vite PWA</span>
+          <span class="chip">Cloudflare Pages</span>
+          <span class="chip">Cloudflare D1</span>
+          <span class="chip">Web Push</span>
+          <span class="chip">GitHub Actions</span>
+        </div>
+        <p style="margin-top:1.25rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a class="btn btn-outline" href="https://min-min-min.pages.dev" target="_blank" rel="noopener">Відкрити застосунок</a>
+          <a class="btn btn-outline" href="https://github.com/LuciferSatan-ui/min-min-min" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:0.75rem;">Застосунок приватний — за посиланням буде екран із кодом пари.</p>
+      </article>
+
+      <article class="card reveal">
+        <p class="section-label" style="margin-bottom:0.5rem;">03 · Особистий проєкт</p>
+        <h2 style="margin:0.25rem 0 0.5rem;">KittyGuns</h2>
+        <p class="mono" style="color:var(--muted); font-size:0.85rem; margin-top:0;">Фентезі-магазин на Next.js · Cloudflare Workers · 2026</p>
+        <p>KittyGuns — це вигадана kawaii-зброярня, за якою стоїть цілком реальний код. Дев'ять вигаданих предметів, фільтри, кошик, сторінки товарів, дві мови, світла й темна теми — звичайний магазин, більш-менш. Незвична частина — обгортка: весь сайт живе всередині KittyOS, фейкового робочого столу з перетягуваним вікном, панеллю завдань і грою DOOM. Я робив це, щоб вивчити Next.js на Cloudflare, а потім продовжував додавати речі, бо було цікаво.</p>
+        <p class="section-label">Що я зробив</p>
+        <ul>
+          <li>Зібрав каталог, сторінки товарів, пошук, фільтри за категорією та ціною, кошик, який зберігає кількість між сторінками.</li>
+          <li>Додав англійську й українську версії та світлу/темну теми для всього магазину.</li>
+          <li>Зробив оболонку KittyOS: перетягування й зміну розміру вікна, панель завдань, контекстні меню, ярлики.</li>
+          <li>Вбудував DOOM-сумісну гру (рушій Doomgeneric, ресурси Freedoom) з повноекранним режимом і збереженнями в IndexedDB.</li>
+          <li>Задеплоїв через OpenNext на Cloudflare Workers.</li>
+        </ul>
+        <p class="section-label">Стек</p>
+        <div class="chips">
+          <span class="chip">Next.js</span>
+          <span class="chip">React</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Cloudflare Workers</span>
+          <span class="chip">OpenNext</span>
+          <span class="chip">WebAssembly</span>
+          <span class="chip">IndexedDB</span>
+        </div>
+        <p style="margin-top:1.25rem;"><a class="btn btn-outline" href="https://kittyguns.cigan-mactavish.workers.dev" target="_blank" rel="noopener">Відкрити сайт</a></p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:0.75rem;">Усі предмети вигадані. Чекаут навмисно не підключений.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
-      <div class="card reveal">
-        <h2>Steel Heart</h2>
-        <p class="mono" style="color:var(--muted); font-size:0.85rem;">Wix e-commerce сайт · steelheard.shop</p>
-        <p class="section-label">Виконана робота</p>
-        <ul>
-          <li>Створив сайт на Wix і організував сторінки та категорії магазину в чітку структуру.</li>
-          <li>Працював над навігацією та внутрішніми посиланнями між релевантними сторінками й категоріями.</li>
-          <li>Виконував on-page SEO та писав описи товарів із урахуванням ключових слів.</li>
-          <li>Перевіряв кнопки, посилання та навігацію, переглядав шлях користувача від категорій до сторінок товарів.</li>
-        </ul>
-        <p style="margin-top:1rem;"><a class="btn btn-outline" href="https://steelheard.shop" target="_blank" rel="noopener">Відкрити сайт</a></p>
-      </div>
+      <p class="section-label">На зв'язок</p>
+      <p style="max-width:640px;">Хочете довшу версію будь-якого проєкту або розповідь, як він зроблений? <a href="/uk/contact">Напишіть мені</a> — я з радістю розкажу, що робив і що зробив би інакше.</p>
     </div>
   </section>
 </BaseLayout>

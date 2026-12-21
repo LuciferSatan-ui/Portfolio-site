@@ -1,26 +1,100 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Projects — Puhaiev Illya" description="Practical SEO project: Steel Heart." lang="en">
+<BaseLayout title="Projects — Puhaiev Illya" description="Selected projects by Puhaiev Illya: Steel Heart SEO work, a private PWA for two, and a Next.js fantasy store on Cloudflare." lang="en">
   <section class="hero container reveal">
     <p class="section-label">Projects</p>
     <h1>Projects</h1>
-    <p>Practical work performed so far. More projects can be added here later.</p>
+    <p>A client store, a private app for two, and a fantasy shop that got a little out of hand. Not all of it is SEO work, but every project taught me something about how a site is built and how people actually move through it.</p>
   </section>
+
+  <section class="section">
+    <div class="container grid">
+      <article class="card reveal">
+        <p class="section-label" style="margin-bottom:0.5rem;">01 · Client work</p>
+        <h2 style="margin:0.25rem 0 0.5rem;">Steel Heart</h2>
+        <p class="mono" style="color:var(--muted); font-size:0.85rem; margin-top:0;">Wix e-commerce · steelheard.shop · SEO and site structure</p>
+        <p>Steel Heart is where SEO stopped being a checklist for me. I built the store on Wix, sorted the catalog into categories that made sense to a customer, and wrote product copy around the phrases people actually search for. Then I went through the site like a buyer — category, product, cart — and fixed the places where the path got confusing.</p>
+        <p class="section-label">What I did</p>
+        <ul>
+          <li>Planned the page and category structure, then connected related pages with internal links.</li>
+          <li>Wrote titles, descriptions, headings, and product copy with target keywords in mind.</li>
+          <li>Checked navigation, buttons, and links along the category → product path.</li>
+          <li>Looked at the store from a customer's side, not just from the Wix editor.</li>
+        </ul>
+        <p class="section-label">Stack</p>
+        <div class="chips">
+          <span class="chip">Wix</span>
+          <span class="chip">On-page SEO</span>
+          <span class="chip">Internal linking</span>
+          <span class="chip">Keyword research</span>
+          <span class="chip">Product copy</span>
+        </div>
+        <p style="margin-top:1.25rem;"><a class="btn btn-outline" href="https://steelheard.shop" target="_blank" rel="noopener">Visit site</a></p>
+      </article>
+
+      <article class="card reveal">
+        <p class="section-label" style="margin-bottom:0.5rem;">02 · Personal project</p>
+        <h2 style="margin:0.25rem 0 0.5rem;">Our Little Corner</h2>
+        <p class="mono" style="color:var(--muted); font-size:0.85rem; margin-top:0;">Private PWA for two · Cloudflare Pages + D1 · 2026</p>
+        <p>I built this for me and my girlfriend. She taps a button for food, coffee, tea, or hugs, and I get a push notification on my iPhone. We also share a shopping list and a menu that stay in sync between our phones. The hard part wasn't the buttons — it was getting two devices, a database, and iOS notifications to behave nicely together.</p>
+        <p class="section-label">What I did</p>
+        <ul>
+          <li>Built the React + TypeScript PWA with three themes, bottom navigation, and iPhone safe-area support.</li>
+          <li>Wrote Cloudflare Functions and D1 migrations for requests, history, shopping, and menu lists.</li>
+          <li>Added pair-code access for two people and web push with VAPID keys.</li>
+          <li>Set up the Cloudflare Pages deploy and a GitHub Actions workflow.</li>
+        </ul>
+        <p class="section-label">Stack</p>
+        <div class="chips">
+          <span class="chip">React</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Vite PWA</span>
+          <span class="chip">Cloudflare Pages</span>
+          <span class="chip">Cloudflare D1</span>
+          <span class="chip">Web Push</span>
+          <span class="chip">GitHub Actions</span>
+        </div>
+        <p style="margin-top:1.25rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a class="btn btn-outline" href="https://min-min-min.pages.dev" target="_blank" rel="noopener">Open app</a>
+          <a class="btn btn-outline" href="https://github.com/LuciferSatan-ui/min-min-min" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:0.75rem;">Private by design — the link opens the pair-code screen.</p>
+      </article>
+
+      <article class="card reveal">
+        <p class="section-label" style="margin-bottom:0.5rem;">03 · Personal project</p>
+        <h2 style="margin:0.25rem 0 0.5rem;">KittyGuns</h2>
+        <p class="mono" style="color:var(--muted); font-size:0.85rem; margin-top:0;">Next.js fantasy store · Cloudflare Workers · 2026</p>
+        <p>KittyGuns is a fictional kawaii armory with real code behind it. Nine made-up items, filters, a cart, product pages, two languages, light and dark themes — a normal store, more or less. The unusual part is the wrapper: the whole site sits inside KittyOS, a fake desktop with a draggable window, a taskbar, and a playable DOOM build. I used it to learn Next.js on Cloudflare, and then I kept adding things because it was fun.</p>
+        <p class="section-label">What I did</p>
+        <ul>
+          <li>Built the catalog, product pages, search, category and price filters, and a cart that keeps quantities between pages.</li>
+          <li>Added EN/UK copy and light/dark themes across the store.</li>
+          <li>Made the KittyOS shell: draggable, resizable window, taskbar, context menus, and desktop shortcuts.</li>
+          <li>Embedded a DOOM-compatible game (Doomgeneric engine, Freedoom assets) with fullscreen and IndexedDB saves.</li>
+          <li>Deployed with OpenNext on Cloudflare Workers.</li>
+        </ul>
+        <p class="section-label">Stack</p>
+        <div class="chips">
+          <span class="chip">Next.js</span>
+          <span class="chip">React</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Cloudflare Workers</span>
+          <span class="chip">OpenNext</span>
+          <span class="chip">WebAssembly</span>
+          <span class="chip">IndexedDB</span>
+        </div>
+        <p style="margin-top:1.25rem;"><a class="btn btn-outline" href="https://kittyguns.cigan-mactavish.workers.dev" target="_blank" rel="noopener">Visit site</a></p>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:0.75rem;">All items are fictional. Checkout is intentionally not connected.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
-      <div class="card reveal">
-        <h2>Steel Heart</h2>
-        <p class="mono" style="color:var(--muted); font-size:0.85rem;">Wix e-commerce website · steelheard.shop</p>
-        <p class="section-label">Work performed</p>
-        <ul>
-          <li>Created the website on Wix and organized its pages and store categories into a clear structure.</li>
-          <li>Worked on navigation and internal links between relevant pages and categories.</li>
-          <li>Performed on-page SEO work and wrote product descriptions with target keywords in mind.</li>
-          <li>Checked buttons, links, and navigation, and reviewed the user path from categories to product pages.</li>
-        </ul>
-        <p style="margin-top:1rem;"><a class="btn btn-outline" href="https://steelheard.shop" target="_blank" rel="noopener">Visit site</a></p>
-      </div>
+      <p class="section-label">Say hello</p>
+      <p style="max-width:640px;">Want the longer version of any of these, or a walkthrough of how they're built? <a href="/contact">Send me a message</a> — I'm happy to talk through what I made and what I'd do differently.</p>
     </div>
   </section>
 </BaseLayout>
