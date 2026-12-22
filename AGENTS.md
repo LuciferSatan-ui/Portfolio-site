@@ -19,5 +19,5 @@ Astro static site with Cloudflare adapter. Three pages: Home, About, Projects, e
 ## Notes
 - Newsletter form not connected; shows temporary message only.
 - Portrait at public/portrait.jpg.
-- Project domain: steelheard.shop
+- Project URL: https://ciganmactavish.wixsite.com/steel-heart
 - Update sitemap URLs from example.com before launch.
